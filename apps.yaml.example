@@ -1,0 +1,49 @@
+---
+# Album Art Lights — example AppDaemon configuration
+#
+# Copy the blocks you need into your AppDaemon apps.yaml, then replace the
+# placeholder values. Create the long-lived access token in Home Assistant under
+# your profile -> Security -> Long-lived access tokens.
+#
+# NEVER commit your real apps.yaml — it contains that token.
+
+theater_album_lights:
+  module: album_art_lights
+  class: AlbumArtLights
+  room: Theater
+  media_player: media_player.spotify
+  toggle: input_boolean.album_art_lights
+  # Order matters: top_left, top_right, bottom_left, bottom_right
+  lights:
+    - light.theater_lights_3
+    - light.theater_lights_4
+    - light.theater_lights_1
+    - light.theater_lights_2
+  ha_url: http://YOUR_HA_IP:8123
+  ha_token: YOUR_LONG_LIVED_ACCESS_TOKEN
+
+bedroom_album_lights:
+  module: album_art_lights
+  class: AlbumArtLights
+  room: Bedroom
+  media_player: media_player.spotify
+  toggle: input_boolean.bedroom_album_art_lights
+  lights:
+    - light.bedroom_light_1
+    - light.bedroom_light_2
+    - light.bedroom_light_3
+    - light.bedroom_light_4
+  ha_url: http://YOUR_HA_IP:8123
+  ha_token: YOUR_LONG_LIVED_ACCESS_TOKEN
+
+  # --- Optional tuning (defaults shown; delete any you don't change) ---
+  # poll_interval: 1
+  # image_size: 50
+  # blur_radius: 12
+  # dark_quadrant_ratio: 0.75
+  # white_saturation_max: 30
+  # warm_kelvin: 3000
+  # cool_kelvin: 4000
+  # idle_kelvin: 4000
+  # brightness: 255
+  # transition: 0

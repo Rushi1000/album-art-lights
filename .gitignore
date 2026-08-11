@@ -1,0 +1,17 @@
+# Never commit the real config — it contains a Home Assistant access token
+apps.yaml
+secrets.yaml
+*.token
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
